@@ -1,9 +1,18 @@
 # scrollfix
 
-[![Build](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
-
+[![Build](https://github.com/mahdialiabadimoghaddam/scrollfix/actions/workflows/build.yml/badge.svg)](https://github.com/mahdialiabadimoghaddam/scrollfix/actions/workflows/build.yml)
 
 A small Windows tool that fixes a jumpy mouse wheel. A worn scroll encoder sometimes reports ticks in the wrong direction, so the page bounces while you scroll. `scrollfix` detects those ticks and corrects them before applications see them.
+
+## Download
+
+**[Download scrollfix.exe — latest stable release](https://github.com/mahdialiabadimoghaddam/scrollfix/releases/latest/download/scrollfix.exe)**
+
+Download the executable, move it to a folder where you want to keep it (such as `Documents`), and double-click it. No installation or programming tools are required.
+
+**Need a build of the latest commit?** Open [GitHub Actions](https://github.com/mahdialiabadimoghaddam/scrollfix/actions/workflows/build.yml), select the latest successful **Build scrollfix** run, and download the `scrollfix-windows-x64` artifact. Extract `scrollfix.exe` from the ZIP. Development artifacts are temporary and expire after 30 days; use the Releases link above for stable versions.
+
+If Windows shows a blue "Windows protected your PC" message, click **More info**, then **Run anyway**. This appears because the program is not digitally signed. Only do this if you downloaded it from this repository.
 
 ## How it works
 
@@ -29,19 +38,9 @@ Measured by replaying one recording from one faulty mouse through the filter:
 
 The parameters were tuned on this same recording, so results on other mice will differ.
 
-## Getting started (no programming needed)
-
-You do **not** need to build or install anything. A ready-made program is available.
-
-1. Open the [Actions page](../../actions/workflows/build.yml) and select the latest successful **Build scrollfix** run.
-2. Download the `scrollfix-windows-x64` artifact and extract `scrollfix.exe`.
-3. Move the file to a folder where you want to keep it, such as `Documents`, then double-click it.
-4. For tagged versions, you can also download `scrollfix.exe` from the [Releases page](../../releases).
-5. If Windows shows a blue "Windows protected your PC" message, click **More info**, then **Run anyway**. This appears because the program is not digitally signed. Only do this if you downloaded it from this repository.
+## Everyday use
 
 The program starts hidden in the tray (the icons near the clock) and shows a short notification. Click the icon to open its window. Windows may keep new icons behind the small `^` arrow.
-
-## Everyday use
 
 ### Is it running?
 
@@ -59,9 +58,11 @@ Open the window from the tray icon and press `1`. Press `1` again to turn this o
 
 Programs running "as administrator" ignore the filter unless it also runs as administrator. To do that, stop it, then right-click `scrollfix.exe` and choose **Run as administrator**. The startup shortcut above does not do this.
 
-## Automated builds
+## Automated builds and releases
 
-GitHub Actions builds `scrollfix.exe` on Windows for every push and pull request to `main`, and on manual runs. Each successful run publishes a downloadable `scrollfix-windows-x64` artifact. Pushing a version tag such as `v1.0.0` also creates a GitHub release with `scrollfix.exe` attached.
+GitHub Actions builds `scrollfix.exe` on Windows for every push and pull request to `main`, and on manual runs. Each successful run publishes a `scrollfix-windows-x64` artifact that is retained for 30 days.
+
+Stable releases include `scrollfix.exe` as a direct download. To publish one, open **Actions → Build scrollfix → Run workflow**, enter a version tag such as `v1.0.0` in the **release_tag** field, and run it. The workflow creates the version tag and GitHub release. Pushing a `v*` tag directly also builds and publishes a release.
 
 ## Building it yourself (optional)
 
@@ -114,7 +115,6 @@ The first time you run `scrollfix.exe`, it creates a file called `scrollfix.ini`
 - Applications that read Raw Input, such as many games, may still see the noise.
 - Antivirus software or SmartScreen may warn about unsigned programs that use mouse hooks.
 - This is a software workaround. Replacing the scroll encoder or the mouse is the lasting fix.
-
 
 ## Attribution
 
